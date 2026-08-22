@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chatbot Quality Analyzer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Chatbot Quality Analyzer</h1>
+        <p>ML-powered QA dashboard for customer support chatbot conversations</p>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button id="tab-dashboard" class="active">Dashboard</button>
+      <button id="tab-analyze">Analyze a conversation</button>
+    </nav>
+
+    <section id="view-dashboard" class="view active">
+      <div id="stat-grid" class="stat-grid"></div>
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Response quality distribution</h3>
+          <p class="subtitle">600 reviewed conversations, classified by an ML model</p>
+          <div id="chart-quality"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Customer sentiment distribution</h3>
+          <p class="subtitle">Detected from the customer's own message text</p>
+          <div id="chart-sentiment"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Conversations by category</h3>
+          <p class="subtitle">Where support volume is concentrated</p>
+          <div id="chart-category"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Most common issues flagged</h3>
+          <p class="subtitle">Rule-based QA checks across all conversations</p>
+          <div id="chart-issues"></div>
+        </div>
+        <div class="chart-card full">
+          <h3>Quality trend, last 30 days</h3>
+          <p class="subtitle">Average quality score per day (Poor = 0, Needs Improvement = 1, Good = 2)</p>
+          <div id="chart-trend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-analyze" class="view">
+      <div class="analyzer-grid">
+        <div class="card">
+          <h3>Paste a conversation turn</h3>
+          <label for="input-customer">Customer message</label>
+          <textarea id="input-customer" placeholder="e.g. This is ridiculous, I was charged twice this month!"></textarea>
+          <label for="input-bot">Bot response</label>
+          <textarea id="input-bot" placeholder="e.g. I don't understand your question. Can you rephrase?"></textarea>
+          <div class="example-row">
+            <span class="empty-state">Try an example:</span><br/>
+            <button data-example="good">Good response</button>
+            <button data-example="mediocre">Needs improvement</button>
+            <button data-example="poor">Poor response</button>
+          </div>
+          <button id="btn-analyze" class="primary">Analyze</button>
+        </div>
+
+        <div class="card">
+          <h3>Result</h3>
+          <div id="analyze-result">
+            <p class="empty-state">Results will appear here after you analyze a conversation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Flask + scikit-learn API &middot; vanilla JS frontend &middot; no external runtime dependencies</span>
+      <span id="footer-accuracy"></span>
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

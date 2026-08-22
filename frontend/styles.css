@@ -1,0 +1,342 @@
+/* ---------------------------------------------------------------
+   Design tokens (from the validated reference palette).
+   Light mode is the primary target for this project; dark mode
+   follows the same ramps, swapped in one place.
+------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+  --page:            #f9f9f7;
+  --surface-1:       #fcfcfb;
+  --text-primary:    #0b0b0b;
+  --text-secondary:  #52514e;
+  --text-muted:      #898781;
+  --gridline:        #e1e0d9;
+  --baseline:        #c3c2b7;
+  --border:          rgba(11, 11, 11, 0.10);
+
+  --status-good:     #0ca30c;
+  --status-warning:  #fab219;
+  --status-critical: #d03b3b;
+
+  --series-1: #2a78d6; /* blue   */
+  --series-2: #eb6834; /* orange */
+  --series-3: #1baf7a; /* aqua   */
+  --series-4: #eda100; /* yellow */
+  --series-5: #e87ba4; /* magenta */
+
+  --diverging-pos: #2a78d6; /* blue */
+  --diverging-neu: #c3c2b7; /* neutral gray */
+  --diverging-neg: #e34948; /* red */
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page:            #0d0d0d;
+    --surface-1:       #1a1a19;
+    --text-primary:    #ffffff;
+    --text-secondary:  #c3c2b7;
+    --text-muted:      #898781;
+    --gridline:        #2c2c2a;
+    --baseline:        #383835;
+    --border:          rgba(255, 255, 255, 0.10);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --diverging-pos: #3987e5;
+    --diverging-neg: #e66767;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--page);
+  color: var(--text-primary);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  width: fit-content;
+  margin-bottom: 24px;
+}
+
+nav.tabs button {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+nav.tabs button.active {
+  background: var(--series-1);
+  color: #fff;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* --- stat tiles --- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-tile {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+}
+
+.stat-tile .label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.stat-tile .value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-variant-numeric: proportional-nums;
+}
+
+/* --- chart cards --- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.chart-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px 10px;
+  position: relative;
+}
+
+.chart-card h3 {
+  font-size: 0.92rem;
+  margin: 0 0 2px;
+}
+
+.chart-card .subtitle {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.chart-card.full { grid-column: 1 / -1; }
+
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+
+.bar-label { font-size: 11px; fill: var(--text-secondary); }
+.bar-value { font-size: 11px; font-weight: 600; fill: var(--text-primary); }
+.axis-label { font-size: 10px; fill: var(--text-muted); }
+
+.mark {
+  cursor: pointer;
+  transition: opacity 0.1s ease;
+}
+.mark:hover, .mark.hovered { opacity: 0.78; }
+
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--text-primary);
+  color: var(--page);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  z-index: 50;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.08s ease;
+  white-space: nowrap;
+}
+.tooltip.visible { opacity: 1; }
+.tooltip strong { font-variant-numeric: proportional-nums; }
+
+/* --- analyzer view --- */
+.analyzer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .analyzer-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.card h3 { margin-top: 0; font-size: 1rem; }
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 14px 0 6px;
+}
+label:first-of-type { margin-top: 0; }
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--page);
+  color: var(--text-primary);
+  resize: vertical;
+}
+
+button.primary {
+  margin-top: 16px;
+  background: var(--series-1);
+  color: #fff;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+button.primary:disabled { opacity: 0.5; cursor: default; }
+
+.example-row { margin-top: 10px; }
+.example-row button {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 10px;
+  cursor: pointer;
+  margin: 2px 4px 2px 0;
+}
+
+.result-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.pill.good { background: color-mix(in srgb, var(--status-good) 14%, transparent); color: var(--status-good); }
+.pill.warn { background: color-mix(in srgb, var(--status-warning) 20%, transparent); color: #8a5a00; }
+.pill.critical { background: color-mix(in srgb, var(--status-critical) 14%, transparent); color: var(--status-critical); }
+.pill.pos { background: color-mix(in srgb, var(--diverging-pos) 14%, transparent); color: var(--diverging-pos); }
+.pill.neu { background: var(--gridline); color: var(--text-secondary); }
+.pill.neg { background: color-mix(in srgb, var(--diverging-neg) 14%, transparent); color: var(--diverging-neg); }
+
+.issue-list { list-style: none; padding: 0; margin: 0; }
+.issue-list li {
+  font-size: 0.86rem;
+  padding: 8px 0;
+  border-top: 1px solid var(--gridline);
+  color: var(--text-secondary);
+}
+.issue-list li:first-child { border-top: none; }
+.issue-list li strong { color: var(--text-primary); }
+
+.suggestion-list { margin: 0; padding-left: 18px; font-size: 0.86rem; color: var(--text-secondary); }
+.suggestion-list li { margin-bottom: 6px; }
+
+.empty-state { color: var(--text-muted); font-size: 0.86rem; }
+
+.legend-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.legend-row .key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.legend-row .swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+footer.app-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--gridline);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer.app-footer a { color: var(--text-secondary); }
